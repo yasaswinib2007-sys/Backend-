@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <form onsubmit="Issue(event)" method="post">
+        <label>Enter the type of problem</label><br/>
+        <input type="text" name="prblm">
+        <br/>
+        <label>Enter your Remarks</label><br/>
+        <textarea type="textarea" name="remarks"> 
+        </textarea>
+        <br>
+        <button >Submit the Issue</button>
+    </form>
+    <script>
+        function Issue(ev){
+            console.log(ev)
+            console.log(ev.target.prblm.value)
+            ev.preventDefault()
+            alert("hlo")
+            fetch("http://localhost:3600/Issue",
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    type:ev.target.prblm.value,
+                    remark:ev.target.remarks.value
+                })
+            })
+            .then(res=>res.json())
+            .then((d)=>{console.log("Success")})
+        }
+    </script>
+</body>
+</html>

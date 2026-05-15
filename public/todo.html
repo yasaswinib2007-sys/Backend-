@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/addTodo" method="POST">
+        Enter Todo:<input type="text" name="todo">
+        <!-- Enter Status:<input type="text" name="status"> -->
+        <button>Submit Todo</button>
+    </form>
+    <script>
+        function Todo(ev){
+            ev.preventDefault()
+            console.log("Submitted")
+            fetch("http:/")
+        }
+    </script>
+</body>
+</html>
