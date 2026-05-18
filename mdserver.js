@@ -23,15 +23,15 @@ app.get("/",(req,res)=>{
     res.send("Hello")
 })
 
-app.post("/addTodo",(req,res)=>{
-    console.log(req)
-    var ntd=new TodoModel({
-        name:req.body.todo,
-        status:true,
-        timeStamp:Date.now()
-    })
-    ntd.save()
-})
+// app.post("/addTodo",(req,res)=>{
+//     console.log(req)
+//     var ntd=new TodoModel({
+//         name:req.body.todo,
+//         status:true,
+//         timeStamp:Date.now()
+//     })
+//     ntd.save()
+// })
 
 app.listen(3800,()=>{
     console.log("Nen Vachesa")
